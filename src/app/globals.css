@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Water and wax: a rinsed-clean page, deep wet-asphalt ink, splash blue,
+   foam tint, and wax yellow kept for booking actions only. */
+@theme {
+  --color-rinse: #f3f8fb;
+  --color-ink: #102431;
+  --color-ink-soft: #3d5566;
+  --color-splash: #0b7be5;
+  --color-splash-deep: #075bb0;
+  --color-foam: #bfeaf7;
+  --color-wax: #ffd23f;
+  --color-whatsapp: #1fa855;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-rinse);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Headlines use Archivo's expanded width: broad, planted, automotive. */
+.display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.heading {
+  font-stretch: 112%;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-splash);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Booking actions. In the components layer so utilities (hidden, w-full) win. */
+@layer components {
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-stretch: 108%;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-wax {
+  background: var(--color-wax);
+  color: var(--color-ink);
+}
+.btn-wax:hover {
+  background: #ffdf6e;
+}
+.btn-line {
+  border: 2px solid currentColor;
+}
+.btn-line:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+}
+
+/* Before/after handle. */
+.compare-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+.compare-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 100%;
+  opacity: 0;
+}
+.compare-range::-moz-range-thumb {
+  width: 44px;
+  height: 100%;
+  opacity: 0;
+  border: 0;
 }

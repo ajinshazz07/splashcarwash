@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Splash Mobile Car Detailing website
 
-## Getting Started
+Five-page site from Brandvaro quotation QT-2026-003: Home, About, Services,
+Gallery, Contact and booking. Next.js (App Router) exported as static files,
+so it runs on any ordinary web hosting.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Run it
+```
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in ./out — upload the contents of out/ to the hosting
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Fill in Splash's details
+Everything the client supplies is in **`src/content/site.ts`**. Lines marked `TODO` are placeholders:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- [ ] Phone, WhatsApp number (digits with 91), email, hours
+- [ ] City, service areas, map search text
+- [ ] Domain (`url`) once bought — used for SEO, sitemap and robots.txt
+- [ ] Instagram / Facebook links
+- [ ] Package names, inclusions and **prices** (`null` shows "Ask for price")
+- [ ] Add-on prices
+- [ ] Brand story, products/equipment actually used, team members
+- [ ] Real customer reviews (the reviews section stays hidden while empty — never add made-up ones)
+- [ ] Google reviews link, once the Google Business Profile exists
+- [ ] Logo: put it in `public/` and swap `src/components/logo.tsx`
+- [ ] Before/after photos: put them in `public/gallery/` and list them in `gallery` (until then a drawn car is shown)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How booking works
+No server: the booking form and every "Book" button open WhatsApp with the
+details filled in. Online booking with payment is a separate upgrade (quotation section 8).
 
-## Learn More
+## Design notes
+- Colours (water and wax): rinse `#F3F8FB`, ink `#102431`, splash `#0B7BE5`, foam `#BFEAF7`, wax `#FFD23F` (booking buttons only).
+- Type: Archivo; headlines use its expanded width.
+- The one bold element is the before/after slider (hero sweep plays once; skipped with reduced motion).
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO
+Per-page titles and descriptions, local keywords, `sitemap.xml`, `robots.txt`,
+and LocalBusiness (AutoWash) structured data. After launch: submit the sitemap
+in Google Search Console.

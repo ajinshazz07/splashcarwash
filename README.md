@@ -11,6 +11,10 @@ npm run dev        # http://localhost:3000
 npm run build      # static site in ./out — upload the contents of out/ to the hosting
 ```
 
+`out/` includes a hidden `.htaccess` (https redirect, 404 page, caching, compression)
+for Apache/LiteSpeed hosts such as cPanel or Hostinger. Make sure it is uploaded too —
+some file managers hide dot-files. Switch on the host's free SSL before going live.
+
 ## Fill in Splash's details
 Everything the client supplies is in **`src/content/site.ts`**. Lines marked `TODO` are placeholders:
 
@@ -23,7 +27,9 @@ Everything the client supplies is in **`src/content/site.ts`**. Lines marked `TO
 - [ ] Brand story, products/equipment actually used, team members
 - [ ] Real customer reviews (the reviews section stays hidden while empty — never add made-up ones)
 - [ ] Google reviews link, once the Google Business Profile exists
-- [ ] Logo: put it in `public/` and swap `src/components/logo.tsx`
+- [ ] Logo: put it in `public/` and swap `src/components/logo.tsx`; also replace the
+      icons (`src/app/favicon.ico`, `icon.svg`, `apple-icon.png`) and the share image
+      (`src/app/opengraph-image.png`, `twitter-image.png`, 1200×630)
 - [ ] Before/after photos: put them in `public/gallery/` and list them in `gallery` (until then a drawn car is shown)
 
 ## How booking works

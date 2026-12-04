@@ -1,18 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CarArt } from "./car-art";
+import { CarArt, type ArtView } from "./car-art";
 
 type Props = {
   before?: string;
   after?: string;
   caption: string;
+  /** Which drawing to show until real photos are added. */
+  view?: ArtView;
   /** One squeegee-like sweep on first view (the hero only). */
   sweep?: boolean;
   className?: string;
 };
 
-export function BeforeAfter({ before, after, caption, sweep = false, className = "" }: Props) {
+export function BeforeAfter({ before, after, caption, view = "exterior", sweep = false, className = "" }: Props) {
   const [pos, setPos] = useState(sweep ? 88 : 50);
   const touched = useRef(false);
 
@@ -39,7 +41,7 @@ export function BeforeAfter({ before, after, caption, sweep = false, className =
       // eslint-disable-next-line @next/next/no-img-element
       <img src={src} alt={`${caption}, ${dirty ? "before" : "after"}`} className="h-full w-full object-cover" />
     ) : (
-      <CarArt dirty={dirty} label={`${caption}, ${dirty ? "before" : "after"} (illustration)`} />
+      <CarArt dirty={dirty} view={view} label={`${caption}, ${dirty ? "before" : "after"} (illustration)`} />
     );
 
   return (

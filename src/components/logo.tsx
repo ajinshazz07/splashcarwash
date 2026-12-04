@@ -1,7 +1,7 @@
 import { Drop } from "./icons";
 import { site } from "@/content/site";
 
-/** Wordmark until Splash sends its logo (put it in /public and swap this). */
+/** Wordmark until Splash sends its logo (put it in public/assets/logo and swap this). */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2">

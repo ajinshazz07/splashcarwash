@@ -27,10 +27,27 @@ Everything the client supplies is in **`src/content/site.ts`**. Lines marked `TO
 - [ ] Brand story, products/equipment actually used, team members
 - [ ] Real customer reviews (the reviews section stays hidden while empty — never add made-up ones)
 - [ ] Google reviews link, once the Google Business Profile exists
-- [ ] Logo: put it in `public/` and swap `src/components/logo.tsx`; also replace the
+- [ ] Logo: put it in `public/assets/logo/` and swap `src/components/logo.tsx`; also replace the
       icons (`src/app/favicon.ico`, `icon.svg`, `apple-icon.png`) and the share image
       (`src/app/opengraph-image.png`, `twitter-image.png`, 1200×630)
-- [ ] Before/after photos: put them in `public/gallery/` and list them in `gallery` (until then a drawn car is shown)
+- [ ] Before/after photos: put them in `public/assets/images/` and list them in `gallery` (until then a drawn car is shown)
+      — mark each `exterior` or `interior`; the Gallery page groups them under those headings
+- [ ] Happy customer car photos: put them in `public/assets/images/` and list them in `customerCars`
+      (the "Happy customers" section appears once the list has a photo)
+
+## Where files go
+| Folder | Put here | Used in the site as |
+|---|---|---|
+| `public/assets/logo/` | Splash logo files (SVG or PNG, light and dark versions) | `/assets/logo/splash-logo.svg` |
+| `public/assets/images/` | Photos: before/after pairs, customer cars, van and team | `/assets/images/swift-before.jpg` |
+| `public/assets/icons/` | Small icons, e.g. service or badge icons | `/assets/icons/foam.svg` |
+
+The browser tab and home-screen icons are different: Next.js reads them from
+`src/app/` (`favicon.ico`, `icon.svg`, `apple-icon.png`), as is the share
+image (`opengraph-image.png`). Replace those files in place.
+
+Use lower-case file names with dashes and no spaces (`swift-before.jpg`).
+Photos: JPG or WebP, about 1600 px wide and under 400 KB each, so pages stay fast.
 
 ## How booking works
 No server: the booking form and every "Book" button open WhatsApp with the

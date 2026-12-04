@@ -115,7 +115,8 @@ export const about = {
 };
 
 /**
- * Before/after photos. Put files in /public/gallery and list them here.
+ * Before/after photos. Put files in public/assets/images and list them here,
+ * e.g. before: "/assets/images/swift-before.jpg".
  * Until then the gallery shows drawn placeholders.
  */
 export const gallery: { before?: string; after?: string; caption: string; kind: "exterior" | "interior" }[] = [
@@ -124,6 +125,14 @@ export const gallery: { before?: string; after?: string; caption: string; kind: 
   { caption: "Interior clean, SUV", kind: "interior" },
   { caption: "Exterior wash, compact SUV", kind: "exterior" },
 ];
+
+/**
+ * Happy customer cars: plain photos (no before/after pair), e.g. the finished
+ * car with its owner. Put files in public/assets/images and list them here, like
+ * { src: "/assets/images/swift-ravi.jpg", caption: "Maruti Swift, after a full wash" }.
+ * The section stays hidden while this list is empty.
+ */
+export const customerCars: { src: string; caption: string }[] = [];
 
 export const nav = [
   { href: "/", label: "Home" },

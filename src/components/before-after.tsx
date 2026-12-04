@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CarArt, type ArtView } from "./car-art";
 
@@ -38,8 +39,7 @@ export function BeforeAfter({ before, after, caption, view = "exterior", sweep =
 
   const layer = (src: string | undefined, dirty: boolean) =>
     src ? (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={src} alt={`${caption}, ${dirty ? "before" : "after"}`} className="h-full w-full object-cover" />
+      <Image src={src} alt={`${caption}, ${dirty ? "before" : "after"}`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
     ) : (
       <CarArt dirty={dirty} view={view} label={`${caption}, ${dirty ? "before" : "after"} (illustration)`} />
     );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/blocks";
 import { BookingForm } from "@/components/booking-form";
+import { BrandIcon, type BrandIconName } from "@/components/brand-icon";
 import { site } from "@/content/site";
 import { bookMessage, mailLink, telLink, waLink } from "@/lib/links";
 
@@ -21,24 +22,28 @@ export default function Contact() {
         <div className="space-y-8">
           <div>
             <h2 className="heading text-2xl">Reach us</h2>
-            <dl className="mt-4 space-y-3">
-              <div>
-                <dt className="text-sm font-semibold text-ink-soft">Phone</dt>
-                <dd><a href={telLink} className="text-lg font-bold text-splash-deep">{site.phone}</a></dd>
-              </div>
-              <div>
-                <dt className="text-sm font-semibold text-ink-soft">WhatsApp</dt>
-                <dd><a href={waLink(bookMessage())} target="_blank" rel="noopener" className="text-lg font-bold text-splash-deep">Chat with us</a></dd>
-              </div>
-              <div>
-                <dt className="text-sm font-semibold text-ink-soft">Email</dt>
-                <dd><a href={mailLink} className="break-all text-lg font-bold text-splash-deep">{site.email}</a></dd>
-              </div>
-              <div>
-                <dt className="text-sm font-semibold text-ink-soft">Hours</dt>
-                <dd className="text-lg">{site.hours}</dd>
-              </div>
-            </dl>
+            <ul className="mt-4 space-y-2">
+              {([
+                ["phone", "Phone", site.phone, telLink, false],
+                ["whatsapp", "WhatsApp", "Chat with us", waLink(bookMessage()), true],
+                ["gmail", "Email", site.email, mailLink, false],
+              ] as [BrandIconName, string, string, string, boolean][]).map(([icon, label, text, href, external]) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    {...(external ? { target: "_blank", rel: "noopener" } : {})}
+                    className="hover-row -mx-2 flex items-center gap-4 rounded-xl px-2 py-2"
+                  >
+                    <BrandIcon name={icon} size={40} />
+                    <span>
+                      <span className="block text-sm font-semibold text-ink-soft">{label}</span>
+                      <span className="block break-all text-lg font-bold text-splash-deep">{text}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4"><span className="block text-sm font-semibold text-ink-soft">Hours</span><span className="text-lg">{site.hours}</span></p>
           </div>
           <div>
             <h2 className="heading text-2xl">Areas we cover</h2>
@@ -51,17 +56,24 @@ export default function Contact() {
           </div>
           <div>
             <h2 className="heading text-2xl">Follow our work</h2>
-            <ul className="mt-3 flex gap-5">
+            <ul className="mt-3 flex flex-wrap gap-3">
               {site.social.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener" className="font-bold text-splash-deep underline underline-offset-4">{s.label}</a>
+                  <a href={s.href} target="_blank" rel="noopener" className="hover-row flex min-h-12 items-center gap-3 rounded-full border-2 border-ink/10 bg-white py-1.5 pl-2 pr-5 font-bold">
+                    <BrandIcon name={s.icon} size={34} />
+                    {s.label}
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
         </div>
       </section>
-      <section aria-label="Map of our service area">
+      <section aria-label="Map of our service area" className="relative">
+        <a href={site.mapsUrl} target="_blank" rel="noopener" className="btn btn-wax absolute right-4 top-4 z-10 shadow-lg">
+          <BrandIcon name="google-maps" size={24} />
+          Open in Google Maps
+        </a>
         <iframe
           title={`Map of ${site.city}`}
           src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}

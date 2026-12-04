@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CtaBand, PageIntro } from "@/components/blocks";
 import { about, site } from "@/content/site";
 
@@ -13,12 +14,19 @@ export default function About() {
     <>
       <PageIntro title="The car wash that comes to you">
         {about.story.map((p) => (
-          <p key={p} className="mt-4 first:mt-0">{p}</p>
+          <p key={p} className="mt-4 first:mt-0">
+            {p}
+          </p>
         ))}
       </PageIntro>
 
-      <section aria-labelledby="doorstep" className="mx-auto max-w-6xl px-5 py-12">
-        <h2 id="doorstep" className="heading text-3xl">Why at your doorstep</h2>
+      <section
+        aria-labelledby="doorstep"
+        className="mx-auto max-w-6xl px-5 py-12"
+      >
+        <h2 id="doorstep" className="heading text-3xl">
+          Why at your doorstep
+        </h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           {about.doorstep.map((d) => (
             <div key={d.title} className="border-t-4 border-splash pt-4">
@@ -29,24 +37,50 @@ export default function About() {
         </div>
       </section>
 
-      <section aria-labelledby="kit" className="border-y border-ink/10 bg-white">
+      <section
+        aria-labelledby="kit"
+        className="border-y border-ink/10 bg-white"
+      >
         <div className="mx-auto max-w-6xl px-5 py-14">
-          <h2 id="kit" className="heading text-3xl">What we bring</h2>
-          <p className="mt-3 max-w-2xl text-ink-soft">The products and equipment that go into every wash, and why we chose them.</p>
-          <dl className="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2">
-            {about.equipment.map((e) => (
-              <div key={e.name}>
-                <dt className="heading text-lg">{e.name}</dt>
-                <dd className="mt-1 text-ink-soft">{e.why}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
+            <div>
+              <h2 id="kit" className="heading text-3xl">
+                What we bring
+              </h2>
+              <p className="mt-3 max-w-2xl text-ink-soft">
+                The products and equipment that go into every wash, and why we
+                chose them.
+              </p>
+              <dl className="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2">
+                {about.equipment.map((e) => (
+                  <div key={e.name}>
+                    <dt className="heading text-lg">{e.name}</dt>
+                    <dd className="mt-1 text-ink-soft">{e.why}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="wipe-in relative aspect-[2/3] overflow-hidden rounded-2xl bg-ink/10">
+              <Image
+                src="/assets/images/image3.jpeg"
+                alt="Shampoo, wash mitts, brushes and microfibre towels laid out by the car"
+                fill
+                sizes="(min-width: 1024px) 340px, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       {about.team.length > 0 && (
-        <section aria-labelledby="team" className="mx-auto max-w-6xl px-5 py-14">
-          <h2 id="team" className="heading text-3xl">The team</h2>
+        <section
+          aria-labelledby="team"
+          className="mx-auto max-w-6xl px-5 py-14"
+        >
+          <h2 id="team" className="heading text-3xl">
+            The team
+          </h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {about.team.map((m) => (
               <li key={m.name}>
@@ -58,7 +92,10 @@ export default function About() {
         </section>
       )}
 
-      <CtaBand title="See it for yourself" text="Book one wash and judge the finish." />
+      <CtaBand
+        title="See it for yourself"
+        text="Book one wash and judge the finish."
+      />
     </>
   );
 }

@@ -1,16 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
-import { site } from "@/content/site";
+import { MobileBookBar } from "@/components/mobile-book-bar";
+import { CursorBubble } from "@/components/cursor-bubble";
+import { about, site } from "@/content/site";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
+// Archivo (SIL Open Font License, see src/fonts/OFL.txt), stored with the
+// site: variable weight 400-800 and width 100-125%, Latin characters and ₹.
+const archivo = localFont({
+  src: [
+    { path: "../fonts/Archivo-Variable.woff2", weight: "400 800", style: "normal" },
+  ],
   variable: "--font-archivo",
   display: "swap",
+  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
 });
 
 export const metadata: Metadata = {
@@ -25,7 +31,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#102431" };
+export const viewport: Viewport = { themeColor: "#102431", viewportFit: "cover" };
 
 const localBusiness = {
   "@context": "https://schema.org",
@@ -36,6 +42,7 @@ const localBusiness = {
   email: site.email,
   areaServed: site.serviceAreas.map((a) => ({ "@type": "Place", name: `${a}, ${site.city}` })),
   sameAs: site.social.map((s) => s.href),
+  founder: about.team.filter((m) => m.role.startsWith("Founder")).map((m) => ({ "@type": "Person", name: m.name })),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -51,6 +58,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <WhatsAppFloat />
+        <MobileBookBar />
+        <CursorBubble />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness).replace(/</g, "\\u003c") }} />
       </body>
     </html>

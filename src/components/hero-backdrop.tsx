@@ -3,17 +3,21 @@
  * bottom. CSS only; frozen when the visitor prefers reduced motion.
  */
 // [left %, size px, duration s, delay s] — fixed so server and browser match.
-const BUBBLES = [
-  [4, 18, 16, 0], [12, 34, 22, 6], [21, 12, 14, 3], [33, 26, 19, 10], [45, 14, 17, 1],
-  [56, 40, 24, 8], [64, 16, 15, 12], [73, 28, 20, 4], [84, 12, 13, 9], [92, 36, 23, 2],
+// [left %, size px, seconds to rise, start offset s]
+export const BUBBLES = [
+  [4, 18, 8, 0], [12, 34, 11, 3], [21, 12, 7, 1.5], [33, 26, 9.5, 5], [45, 14, 8.5, 0.5],
+  [56, 40, 12, 4], [64, 16, 7.5, 6], [73, 28, 10, 2], [84, 12, 6.5, 4.5], [92, 36, 11.5, 1],
+  [8, 10, 6, 2.5], [17, 22, 9, 7], [27, 16, 7, 4], [39, 30, 10.5, 1.2], [50, 10, 6, 3.3],
+  [60, 24, 9, 0.8], [69, 12, 6.8, 5.5], [78, 20, 8.2, 2.2], [88, 26, 9.8, 6.4], [96, 14, 7.2, 3.8],
 ] as const;
 
-const WAVE = "M0 30 C 150 0 350 60 600 30 C 850 0 1050 60 1200 30 L1200 60 L0 60 Z";
+export const WAVE = "M0 30 C 150 0 350 60 600 30 C 850 0 1050 60 1200 30 L1200 60 L0 60 Z";
 
-export function HeroBackdrop() {
+/** [edge] is the colour of the section below, so the water line flows into it. */
+export function HeroBackdrop({ edge = "#ffffff", bubbles = BUBBLES.length, clear = false }: { edge?: string; bubbles?: number; clear?: boolean }) {
   return (
-    <div aria-hidden="true" className="hero-backdrop pointer-events-none absolute inset-0 overflow-hidden">
-      {BUBBLES.map(([left, size, dur, delay], i) => (
+    <div aria-hidden="true" className={`hero-backdrop pointer-events-none absolute inset-0 overflow-hidden ${clear ? "hero-backdrop-clear" : ""}`}>
+      {BUBBLES.slice(0, bubbles).map(([left, size, dur, delay], i) => (
         <span
           key={i}
           className="bubble"
@@ -24,7 +28,7 @@ export function HeroBackdrop() {
         <path d={WAVE} />
         <path d={WAVE} transform="translate(1200 0)" />
       </svg>
-      <svg className="wave wave-front" viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <svg className="wave wave-front" viewBox="0 0 1200 60" preserveAspectRatio="none" style={{ fill: edge }}>
         <path d={WAVE} />
         <path d={WAVE} transform="translate(1200 0)" />
       </svg>

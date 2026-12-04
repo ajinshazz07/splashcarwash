@@ -9,18 +9,20 @@ export const site = {
   // TODO: the live domain once bought (used for SEO, sitemap and links).
   url: "https://www.splashcardetailing.in",
   // TODO: real numbers. Digits only for WhatsApp, with country code.
-  phone: "+91 90000 00000",
-  whatsapp: "919000000000",
+  phone: "+91 63613 86120",
+  whatsapp: "916361386120",
   email: "hello@splashcardetailing.in", // TODO
-  city: "Your city", // TODO: e.g. "Chennai"
+  city: "Calicut",
   // TODO: the areas Splash covers.
   serviceAreas: ["Area one", "Area two", "Area three", "Area four", "Area five"],
   hours: "Every day, 8 am to 7 pm", // TODO: confirm
   // TODO: Google Maps search text for the map on the Contact page.
-  mapQuery: "Chennai, Tamil Nadu",
+  mapQuery: "Kozhikode, Kerala",
+  // TODO: Splash's Google Maps listing link once the Business Profile exists.
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Kozhikode%2C%20Kerala",
   social: [
-    { label: "Instagram", href: "https://instagram.com/" }, // TODO
-    { label: "Facebook", href: "https://facebook.com/" }, // TODO
+    { label: "Instagram", href: "https://instagram.com/", icon: "instagram" }, // TODO
+    { label: "Facebook", href: "https://facebook.com/", icon: "facebook" }, // TODO
   ],
   // TODO: link to the Google Business Profile reviews once it exists.
   googleReviewsUrl: "",
@@ -35,12 +37,15 @@ export type Package = {
   price: number | null;
   /** Shown on the Home page. */
   featured?: boolean;
+  /** Photo on the package card (public/assets/images). */
+  image?: string;
 };
 
 // TODO: confirm names, inclusions and prices with Splash.
 export const packages: Package[] = [
   {
     id: "exterior",
+    image: "/assets/images/image15.jpeg",
     name: "Exterior wash",
     summary: "A thorough outside wash for regular upkeep.",
     includes: ["Foam pre-wash and hand wash", "Wheels, tyres and arches", "Glass and mirrors", "Hand dry with microfibre"],
@@ -49,6 +54,7 @@ export const packages: Package[] = [
   },
   {
     id: "interior",
+    image: "/assets/images/image13.jpeg",
     name: "Interior clean",
     summary: "A fresh cabin: dust, crumbs and fingerprints gone.",
     includes: ["Vacuum seats, floor and boot", "Dashboard, doors and console wiped", "Inside glass", "Floor mats cleaned"],
@@ -56,6 +62,7 @@ export const packages: Package[] = [
   },
   {
     id: "full",
+    image: "/assets/images/image11.jpeg",
     name: "Full wash",
     summary: "Inside and out in one visit. Our most booked service.",
     includes: ["Everything in the exterior wash", "Everything in the interior clean", "Tyre dressing", "Light air freshener"],
@@ -64,6 +71,7 @@ export const packages: Package[] = [
   },
   {
     id: "detailing",
+    image: "/assets/images/image8.jpeg",
     name: "Deep detailing",
     summary: "For a car that needs real attention, or before a sale.",
     includes: ["Everything in the full wash", "Machine polish and wax", "Seat and carpet shampoo", "Engine bay dust-off"],
@@ -110,20 +118,55 @@ export const about = {
     { title: "Done while you work", text: "Book for office hours and come back to a clean car." },
     { title: "One team, start to finish", text: "The people who wash it are the people you talk to." },
   ],
-  // TODO: team members, e.g. { name: "Name", role: "Founder" }
-  team: [] as { name: string; role: string }[],
+  team: [{ name: "GOUUTHAMIIVV", role: "Founder, from Calicut" }] as { name: string; role: string }[],
 };
 
 /**
- * Before/after photos. Put files in public/assets/images and list them here,
- * e.g. before: "/assets/images/swift-before.jpg".
- * Until then the gallery shows drawn placeholders.
+ * Before/after photo pairs of the SAME car, shown as drag-to-compare sliders.
+ * Put files in public/assets/images and list them here, e.g.
+ * { before: "/assets/images/swift-before.jpg", after: "/assets/images/swift-after.jpg",
+ *   caption: "Full wash, Maruti Swift", kind: "exterior" }.
+ * The section stays hidden until a pair with both photos is listed.
  */
-export const gallery: { before?: string; after?: string; caption: string; kind: "exterior" | "interior" }[] = [
-  { caption: "Full wash, hatchback", kind: "exterior" },
-  { caption: "Deep detailing, sedan", kind: "exterior" },
-  { caption: "Interior clean, SUV", kind: "interior" },
-  { caption: "Exterior wash, compact SUV", kind: "exterior" },
+export const gallery: { before?: string; after?: string; caption: string; kind: "exterior" | "interior" }[] = [];
+
+export type PhotoKind = "exterior" | "interior" | "bike";
+export type Photo = { src: string; caption: string; kind: PhotoKind; width: number; height: number };
+
+/*
+ * TODO BEFORE LAUNCH: image1-image17 are SAMPLE photos collected from other
+ * websites and stock libraries. They belong to someone else and do not show
+ * Splash's own work. Replace them with Splash's photos (same file names work)
+ * before the site goes live.
+ */
+
+/** Hero photo on the home page. */
+export const heroImage: Photo = {
+  src: "/assets/images/herobg.jpeg",
+  caption: "Water splashing over a dark car",
+  kind: "exterior",
+  width: 736,
+  height: 417,
+};
+
+/** Gallery photos, grouped on the page by kind. Caption = alt text. */
+export const photos: Photo[] = [
+  { src: "/assets/images/image4.jpeg", caption: "Pressure rinse on the driveway", kind: "exterior", width: 735, height: 490 },
+  { src: "/assets/images/image15.jpeg", caption: "Snow-foam pre-wash", kind: "exterior", width: 626, height: 417 },
+  { src: "/assets/images/image8.jpeg", caption: "Foam wash around the headlights", kind: "exterior", width: 736, height: 491 },
+  { src: "/assets/images/image11.jpeg", caption: "Hand-washing the wheels", kind: "exterior", width: 735, height: 490 },
+  { src: "/assets/images/image7.jpeg", caption: "Muddy SUV, first rinse", kind: "exterior", width: 736, height: 1104 },
+  { src: "/assets/images/image9.jpeg", caption: "Rinsing off the foam", kind: "exterior", width: 734, height: 408 },
+  { src: "/assets/images/image5.jpeg", caption: "Wheel and tyre rinse", kind: "exterior", width: 735, height: 412 },
+  { src: "/assets/images/image3.jpeg", caption: "Shampoo, mitts and microfibre kit", kind: "exterior", width: 736, height: 1104 },
+  { src: "/assets/images/image13.jpeg", caption: "Interior steam cleaning", kind: "interior", width: 735, height: 413 },
+  { src: "/assets/images/image1.jpeg", caption: "Seat and cabin vacuum", kind: "interior", width: 736, height: 1104 },
+  { src: "/assets/images/image16.jpeg", caption: "Air-vent detailing", kind: "interior", width: 736, height: 981 },
+  { src: "/assets/images/image6.jpeg", caption: "Motorcycle foam wash", kind: "bike", width: 736, height: 736 },
+  { src: "/assets/images/image14.jpeg", caption: "Naked bike under foam", kind: "bike", width: 736, height: 552 },
+  { src: "/assets/images/image12.jpeg", caption: "Adventure bike foam wash", kind: "bike", width: 735, height: 490 },
+  { src: "/assets/images/image10.jpeg", caption: "Sports bike rinse", kind: "bike", width: 735, height: 490 },
+  { src: "/assets/images/image17.jpeg", caption: "Bike wheel scrub", kind: "bike", width: 626, height: 417 },
 ];
 
 /**

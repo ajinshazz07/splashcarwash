@@ -1,11 +1,15 @@
 import Link from "next/link";
+import { PageIntro } from "@/components/blocks";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-24">
-      <h1 className="display text-5xl">This page washed away.</h1>
-      <p className="mt-4 text-lg text-ink-soft">The link may be old. Start again from the home page.</p>
-      <Link href="/" className="btn btn-wax mt-8">Go to the home page</Link>
-    </section>
+    <>
+      <PageIntro title="This page washed away.">
+        <p>The link may be old. Start again from the home page.</p>
+      </PageIntro>
+      <div className="mx-auto max-w-6xl px-5 pb-24">
+        <Link href="/" className="btn btn-wax">Go to the home page</Link>
+      </div>
+    </>
   );
 }

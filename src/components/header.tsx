@@ -26,7 +26,7 @@ export function Header() {
                 <Link
                   href={n.href}
                   aria-current={here(n.href) ? "page" : undefined}
-                  className="py-2 text-ink-soft hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-splash aria-[current=page]:decoration-[3px] aria-[current=page]:underline-offset-8"
+                  className="link-wash py-2 text-ink-soft hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-splash aria-[current=page]:decoration-[3px] aria-[current=page]:underline-offset-8"
                 >
                   {n.label}
                 </Link>

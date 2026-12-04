@@ -1,33 +1,28 @@
 import Link from "next/link";
-import { BeforeAfter } from "@/components/before-after";
 import { HeroBackdrop } from "@/components/hero-backdrop";
+import { HeroPhoto } from "@/components/hero-photo";
 import { BookButtons, CtaBand, PackageCard } from "@/components/blocks";
-import { packages, reviews, site, steps } from "@/content/site";
+import { heroImage, packages, reviews, site, steps } from "@/content/site";
 
 export default function Home() {
   const featured = packages.filter((p) => p.featured);
   return (
     <>
-      <section className="relative isolate">
-        <HeroBackdrop />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-24 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr]">
-          <div>
-            <h1 className="display text-5xl sm:text-7xl">
-              Your car, washed where it&apos;s parked.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-ink-soft sm:text-xl">
-              Splash comes to your home or office in {site.city} and washes,
-              cleans or fully details your car on the spot. Message us, pick a
-              time, carry on with your day.
-            </p>
-            <div className="mt-8">
-              <BookButtons />
-            </div>
+      <section className="relative isolate overflow-hidden text-white">
+        <HeroPhoto photo={heroImage} />
+        <HeroBackdrop clear bubbles={9} />
+        <div className="relative mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col justify-end px-5 pb-36 pt-24 sm:min-h-[600px] sm:justify-center sm:pb-28 sm:pt-20 lg:min-h-[680px]">
+          <h1 className="display max-w-[14ch] text-[clamp(2.4rem,10vw,4.75rem)] drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
+            Your car, washed where it&apos;s parked.
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-white/90 sm:mt-6 sm:text-xl">
+            Splash comes to your home or office in {site.city} and washes,
+            cleans or fully details your car on the spot. Message us, pick a
+            time, carry on with your day.
+          </p>
+          <div className="mt-7 sm:mt-8">
+            <BookButtons dark />
           </div>
-          <BeforeAfter
-            sweep
-            caption="Drag to see the difference one visit makes"
-          />
         </div>
       </section>
 
@@ -66,7 +61,7 @@ export default function Home() {
           </h2>
           <Link
             href="/services/"
-            className="font-bold text-splash-deep underline decoration-2 underline-offset-4"
+            className="inline-block py-2.5 font-bold text-splash-deep underline decoration-2 underline-offset-4"
           >
             See all services and prices
           </Link>

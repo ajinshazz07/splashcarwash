@@ -29,8 +29,8 @@ html {
     scroll-behavior: auto;
   }
   /* The water (bubbles and waves) keeps a calm version below. */
-  *:not(.bubble, .wave, .edge-wave),
-  *::before,
+  *:not(.bubble, .wave, .edge-wave, .btn-glow, .rise),
+  *:not(.btn-glow)::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
@@ -322,12 +322,16 @@ body {
   animation: rise-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 120ms + 250ms);
 }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rise { animation: none !important; }
+  .rise { animation: fade-in 700ms ease both !important; animation-delay: calc(var(--i, 0) * 120ms + 150ms) !important; }
 }
 
 /* ---- Pointer cursor on everything clickable (Tailwind 4 leaves buttons on the arrow). */
@@ -378,48 +382,72 @@ button:not(:disabled), [role="button"], summary, label[for], select, input[type=
   .cursor-bubble { display: none; }
 }
 
-/* ---- Premium "Book on WhatsApp": a blue light runs round the edge, a blue
-   glint sweeps across, and a soft blue glow breathes around the button. ---- */
-@property --glow-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
+/* ---- Premium "Book on WhatsApp": a blue light runs round the edge, a blue-
+   white glint sweeps across, and a soft blue glow breathes around it.
+   Built from a rotating layer (transform), not an animated custom property,
+   so it runs on every iPhone (iOS 14.5+) and stays on the GPU. ---- */
 @layer components {
 .btn-glow {
   animation: glow-breathe 2.8s ease-in-out infinite;
 }
-/* The travelling edge light: a conic gradient masked to a 2px ring. */
+/* A large conic gradient spinning behind the button; only a 2.5px rim of it
+   shows, because the fill (::after) covers the rest. */
 .btn-glow::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 1;
-  padding: 2.5px;
-  border-radius: inherit;
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  width: max(300%, 24rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
   background: conic-gradient(
-    from var(--glow-angle),
-    transparent 0deg 210deg,
-    rgb(59 156 255 / 0.9) 260deg,
-    #e6f3ff 300deg,
-    rgb(59 156 255 / 0.9) 330deg,
-    transparent 360deg
+    transparent 0turn 0.58turn,
+    rgb(59 156 255 / 0.95) 0.74turn,
+    #eaf5ff 0.83turn,
+    rgb(59 156 255 / 0.95) 0.9turn,
+    transparent 1turn
   );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
+  will-change: rotate;
   pointer-events: none;
-  animation: glow-spin 3s linear infinite;
+  animation: glow-rotate 3s linear infinite;
 }
-/* The glint: blue-white instead of the plain white one. */
+/* The fill, inset by the rim, carrying the glint. */
 .btn-glow::after {
-  background: linear-gradient(105deg, transparent 36%, rgb(120 190 255 / 0.18) 44%, rgb(255 255 255 / 0.9) 50%, rgb(120 190 255 / 0.18) 56%, transparent 64%);
-  animation: btn-shimmer 3.4s ease-in-out 1s infinite;
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: inherit;
+  transform: none;
+  background-color: inherit;
+  background-image: linear-gradient(105deg, transparent 40%, rgb(120 190 255 / 0.2) 46%, rgb(255 255 255 / 0.9) 50%, rgb(120 190 255 / 0.2) 54%, transparent 60%);
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  animation: glint-move 3.4s ease-in-out 1s infinite;
 }
 }
-@keyframes glow-spin {
-  to { --glow-angle: 360deg; }
+/* Phones: a thicker, brighter neon rim so it reads at arm's length. */
+@media (max-width: 639px) {
+  .btn-glow::after { inset: 3px; }
+  .btn-glow::before {
+    background: conic-gradient(
+      transparent 0turn 0.5turn,
+      rgb(59 156 255) 0.7turn,
+      #f2f9ff 0.82turn,
+      rgb(59 156 255) 0.92turn,
+      transparent 1turn
+    );
+  }
+}
+@keyframes glow-rotate {
+  to { rotate: 1turn; }
+}
+@keyframes glint-move {
+  0%, 62% { background-position: 120% 0; }
+  100% { background-position: -20% 0; }
 }
 @keyframes glow-breathe {
   0%, 100% { box-shadow: 0 6px 22px rgb(247 233 43 / 0.16), 0 0 0 0 rgb(59 156 255 / 0); }
@@ -429,9 +457,10 @@ button:not(:disabled), [role="button"], summary, label[for], select, input[type=
   .btn-glow:hover { animation-play-state: paused; box-shadow: 0 10px 30px rgb(59 156 255 / 0.5); }
   .btn-glow:hover::before { animation-duration: 1.4s; }
 }
-/* Calm version: a still blue ring, no movement. */
+/* Reduce Motion (often on to save battery): keep the light, calmer. The rim
+   light turns slowly and the glow breathes; the sweeping glint rests. */
 @media (prefers-reduced-motion: reduce) {
-  .btn-glow, .btn-glow::before, .btn-glow::after { animation: none !important; }
-  .btn-glow::before { background: rgb(59 156 255 / 0.7); }
-  .btn-glow::after { display: none; }
+  .btn-glow { animation: glow-breathe 4s ease-in-out infinite !important; }
+  .btn-glow::before { animation: glow-rotate 6s linear infinite !important; }
+  .btn-glow::after { animation: none !important; }
 }

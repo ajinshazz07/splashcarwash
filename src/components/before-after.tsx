@@ -51,15 +51,15 @@ export function BeforeAfter({ before, after, caption, view = "exterior", sweep =
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           {layer(before, true)}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 w-[3px] -translate-x-1/2 bg-white" style={{ left: `${pos}%` }}>
-          <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-[0_4px_14px_rgba(16,36,49,0.35)]">
+        <div className="pointer-events-none absolute inset-y-0 w-[3px] -translate-x-1/2 bg-volt" style={{ left: `${pos}%` }}>
+          <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-volt text-rinse shadow-[0_4px_14px_rgba(16,36,49,0.35)]">
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 6 3 12l6 6M15 6l6 6-6 6" />
             </svg>
           </span>
         </div>
-        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink/75 px-3 py-1 text-sm font-semibold text-white">Before</span>
-        <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-ink">After</span>
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/75 px-3 py-1 text-sm font-semibold text-white">Before</span>
+        <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-volt px-3 py-1 text-sm font-semibold text-rinse">After</span>
         <input
           type="range"
           min={0}

@@ -14,9 +14,9 @@ export function Header() {
   const here = (href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, "")));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-rinse/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-rinse/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <Link href="/" aria-label="Splash home">
+        <Link href="/" aria-label="Splash home" className="inline-flex min-h-11 items-center">
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
@@ -26,7 +26,7 @@ export function Header() {
                 <Link
                   href={n.href}
                   aria-current={here(n.href) ? "page" : undefined}
-                  className="link-wash py-2 text-ink-soft hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-splash aria-[current=page]:decoration-[3px] aria-[current=page]:underline-offset-8"
+                  className="link-wash py-2 text-ink-soft hover:text-white aria-[current=page]:text-white aria-[current=page]:underline aria-[current=page]:decoration-volt aria-[current=page]:decoration-[3px] aria-[current=page]:underline-offset-8"
                 >
                   {n.label}
                 </Link>
@@ -35,7 +35,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <a href={waLink(bookMessage())} className="btn btn-wax hidden sm:inline-flex" target="_blank" rel="noopener">
+          <a href={waLink(bookMessage())} className="btn btn-line hidden min-h-11 py-2 sm:inline-flex" target="_blank" rel="noopener">
             <WhatsApp className="h-5 w-5" />
             Book on WhatsApp
           </a>
@@ -52,7 +52,7 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="border-t border-ink/10 bg-rinse lg:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="border-t border-white/10 bg-rinse lg:hidden">
           <ul className="mx-auto max-w-6xl px-5 py-3">
             {nav.map((n) => (
               <li key={n.href}>
@@ -67,7 +67,7 @@ export function Header() {
               </li>
             ))}
             <li className="pt-2 sm:hidden">
-              <a href={waLink(bookMessage())} className="btn btn-wax w-full" target="_blank" rel="noopener">
+              <a href={waLink(bookMessage())} className="btn btn-wax btn-glow w-full" target="_blank" rel="noopener">
                 <WhatsApp className="h-5 w-5" />
                 Book on WhatsApp
               </a>

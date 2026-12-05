@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/blocks";
 import { BookingForm } from "@/components/booking-form";
 import { BrandIcon, type BrandIconName } from "@/components/brand-icon";
+import { MapEmbed } from "@/components/map-embed";
 import { site } from "@/content/site";
 import { bookMessage, mailLink, telLink, waLink } from "@/lib/links";
 
@@ -37,7 +38,7 @@ export default function Contact() {
                     <BrandIcon name={icon} size={40} />
                     <span>
                       <span className="block text-sm font-semibold text-ink-soft">{label}</span>
-                      <span className="block break-all text-lg font-bold text-splash-deep">{text}</span>
+                      <span className="block break-all text-lg font-bold text-wave">{text}</span>
                     </span>
                   </a>
                 </li>
@@ -49,7 +50,7 @@ export default function Contact() {
             <h2 className="heading text-2xl">Areas we cover</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {site.serviceAreas.map((a) => (
-                <li key={a} className="rounded-full bg-foam px-4 py-1.5 font-semibold">{a}</li>
+                <li key={a} className="panel rounded-full px-4 py-1.5 font-semibold">{a}</li>
               ))}
             </ul>
             <p className="mt-3 text-ink-soft">Outside these? Ask us, we may still come.</p>
@@ -59,7 +60,7 @@ export default function Contact() {
             <ul className="mt-3 flex flex-wrap gap-3">
               {site.social.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener" className="hover-row flex min-h-12 items-center gap-3 rounded-full border-2 border-ink/10 bg-white py-1.5 pl-2 pr-5 font-bold">
+                  <a href={s.href} target="_blank" rel="noopener" className="hover-row flex min-h-12 items-center gap-3 panel rounded-full py-1.5 pl-2 pr-5 font-bold">
                     <BrandIcon name={s.icon} size={34} />
                     {s.label}
                   </a>
@@ -69,19 +70,7 @@ export default function Contact() {
           </div>
         </div>
       </section>
-      <section aria-label="Map of our service area" className="relative">
-        <a href={site.mapsUrl} target="_blank" rel="noopener" className="btn btn-wax absolute right-4 top-4 z-10 shadow-lg">
-          <BrandIcon name="google-maps" size={24} />
-          Open in Google Maps
-        </a>
-        <iframe
-          title={`Map of ${site.city}`}
-          src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
-          className="block h-[360px] w-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      </section>
+      <MapEmbed query={site.mapQuery} city={site.city} mapsUrl={site.mapsUrl} />
     </>
   );
 }

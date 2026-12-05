@@ -22,7 +22,7 @@ export default function Services() {
           ))}
         </div>
       </section>
-      <section aria-labelledby="addons" className="border-t border-ink/10 bg-white">
+      <section aria-labelledby="addons" className="border-t border-white/10 bg-panel">
         <div className="mx-auto max-w-6xl px-5 py-14">
           <h2 id="addons" className="heading text-3xl">Add to any package</h2>
           <ul className="mt-6 max-w-2xl divide-y divide-ink/10">

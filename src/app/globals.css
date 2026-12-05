@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
-/* Soap film: a lilac-milk page, deep plum ink, and the pastel sheen of a
-   bubble (aqua, lilac, peach, mint, pink). Plum pills for booking. */
+/* Night garage: near-black floor, charcoal panels, white type and one
+   electric-yellow accent for everything you can press. */
 @theme {
-  --color-rinse: #f7f5fb;
-  --color-ink: #231f40;
-  --color-ink-soft: #5d5878;
-  --color-splash: #5a4bd1;
-  --color-splash-deep: #4436b0;
-  --color-foam: #cdeeee;
-  --color-wax: #231f40;
+  --color-rinse: #0e0e0e;
+  --color-panel: #181818;
+  --color-panel-2: #212121;
+  --color-ink: #f4f4f0;
+  --color-ink-soft: #a6a6a0;
+  --color-volt: #f7e92b;
+  --color-volt-deep: #e3d40f;
+  /* Water blue: second accent, for water and small details only. */
+  --color-wave: #3b9cff;
+  --color-splash: #f7e92b;
+  --color-splash-deep: #f7e92b;
+  --color-foam: #212121;
+  --color-wax: #0e0e0e;
   --color-whatsapp: #1fa855;
-  --color-lilac: #e6defb;
-  --color-aqua: #cdeeee;
-  --color-peach: #ffe2d4;
-  --color-mint: #d5f3e5;
-  --color-pink: #fadcea;
-  --color-butter: #fff1c2;
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-figtree), ui-sans-serif, sans-serif;
 }
@@ -44,40 +44,66 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
 }
-::selection { background: var(--color-lilac); color: var(--color-ink); }
+::selection { background: var(--color-volt); color: #0e0e0e; }
 
-/* Headlines: Bricolage at display size, tight and confident. */
+/* Headlines: Bricolage set medium and clean, like a showroom sign. */
 .display {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 96;
-  font-weight: 740;
-  letter-spacing: -0.022em;
-  word-spacing: 0.04em;
-  line-height: 1;
+  font-variation-settings: "opsz" 72;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.06;
   text-wrap: balance;
 }
 .heading {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 48;
-  font-weight: 680;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  font-variation-settings: "opsz" 36;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.15;
   text-wrap: balance;
+}
+/* Small section label, as in the reference, led by a blue water line. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-wave);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-wave);
+}
+/* Soft blue water glow behind a section. */
+.blue-glow {
+  background: radial-gradient(closest-side, rgb(59 156 255 / 0.22), transparent);
+  filter: blur(10px);
+}
+/* Charcoal surface for cards and panels. */
+.panel {
+  background: var(--color-panel);
+  border: 1px solid rgb(255 255 255 / 0.06);
+}
+/* Frosted glass over a photo. */
+.glass {
+  background: rgb(40 40 40 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-splash);
+  outline: 3px solid var(--color-volt);
   outline-offset: 3px;
   border-radius: 8px;
-}
-
-/* Soap-film sheen: the one signature surface (bubbles, highlights). */
-.sheen {
-  background:
-    radial-gradient(120% 90% at 0% 0%, var(--color-pink), transparent 55%),
-    radial-gradient(120% 90% at 100% 0%, var(--color-aqua), transparent 55%),
-    radial-gradient(120% 120% at 50% 100%, var(--color-lilac), transparent 60%),
-    var(--color-peach);
 }
 
 /* Booking actions. In the components layer so utilities (hidden, w-full) win. */
@@ -100,18 +126,18 @@ body {
 .btn:active {
   transform: translateY(1px) scale(0.98);
 }
-/* Primary: plum pill with a soap-film shimmer that sweeps across. */
+/* Primary: electric-yellow pill with a glint that sweeps across. */
 .btn-wax {
-  background: var(--color-ink);
-  color: #fff;
-  box-shadow: 0 6px 18px rgb(35 31 64 / 0.22);
+  background: var(--color-volt);
+  color: #0e0e0e;
+  box-shadow: 0 6px 22px rgb(247 233 43 / 0.18);
 }
 .btn-wax::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgb(250 220 234 / 0.35) 45%, rgb(205 238 238 / 0.35) 55%, transparent 70%);
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 45%, rgb(255 255 255 / 0.55) 55%, transparent 70%);
   transform: translateX(-120%);
   animation: btn-shimmer 5s ease-in-out 2s infinite;
 }
@@ -120,12 +146,14 @@ body {
   100% { transform: translateX(120%); }
 }
 .btn-line {
-  border: 1.5px solid currentColor;
-  background: rgb(255 255 255 / 0.55);
+  border: 1.5px solid rgb(255 255 255 / 0.55);
+  color: #fff;
+  background: rgb(255 255 255 / 0.04);
   backdrop-filter: blur(6px);
 }
 .btn-line:hover {
-  background: rgb(255 255 255 / 0.9);
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.1);
 }
 }
 
@@ -150,22 +178,7 @@ body {
 }
 
 /* Hero backdrop: foam bubbles and a water line. */
-/* A pastel soap-film wash that slowly drifts, like light on a bubble. */
-.hero-backdrop {
-  background:
-    radial-gradient(45% 60% at 12% 20%, var(--color-pink), transparent 70%),
-    radial-gradient(50% 65% at 88% 25%, var(--color-aqua), transparent 70%),
-    radial-gradient(55% 70% at 60% 95%, var(--color-lilac), transparent 70%),
-    radial-gradient(40% 50% at 35% 70%, var(--color-peach), transparent 70%),
-    var(--color-rinse);
-  background-size: 160% 160%;
-  animation: film-drift 18s ease-in-out infinite alternate;
-}
-@keyframes film-drift {
-  from { background-position: 0% 0%; }
-  to { background-position: 100% 60%; }
-}
-/* Iridescent bubbles: a clear centre, a rainbow rim, one bright glint. */
+/* Soap bubbles: a clear centre, a silver rim, one bright glint. */
 .bubble {
   position: absolute;
   bottom: -60px;
@@ -173,17 +186,18 @@ body {
   background:
     radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.95) 0 10%, transparent 12%),
     radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.08) 0 55%, transparent 72%),
-    conic-gradient(from 40deg, rgb(250 200 225 / 0.85), rgb(200 236 236 / 0.85), rgb(220 210 250 / 0.85), rgb(255 226 200 / 0.85), rgb(250 200 225 / 0.85));
+    conic-gradient(from 40deg, rgb(255 255 255 / 0.7), rgb(59 156 255 / 0.55), rgb(255 250 200 / 0.6), rgb(120 190 255 / 0.5), rgb(255 255 255 / 0.7));
   -webkit-mask: radial-gradient(circle, rgb(0 0 0 / 0.3) 0 50%, #000 68%);
   mask: radial-gradient(circle, rgb(0 0 0 / 0.3) 0 50%, #000 68%);
-  box-shadow: inset 0 0 6px rgb(255 255 255 / 0.8);
+  box-shadow: inset 0 0 6px rgb(255 255 255 / 0.5);
+  opacity: 0.6;
   animation: bubble-rise linear infinite;
 }
 @keyframes bubble-rise {
   0% { transform: translate(0, 0); opacity: 0; }
-  10% { opacity: 0.9; }
+  10% { opacity: 0.55; }
   50% { transform: translate(14px, -55vh); }
-  85% { opacity: 0.7; }
+  85% { opacity: 0.4; }
   100% { transform: translate(-6px, -110vh); opacity: 0; }
 }
 .wave {
@@ -195,8 +209,8 @@ body {
   transform-origin: bottom;
   animation: wave-drift linear infinite, wave-swell ease-in-out infinite alternate;
 }
-.wave-back { fill: var(--color-lilac); opacity: 0.7; height: 80px; animation-duration: 9s, 2.6s; animation-direction: reverse, alternate; }
-.wave-front { fill: #ffffff; animation-duration: 6s, 2s; }
+.wave-back { fill: var(--color-wave); opacity: 0.9; height: 80px; animation-duration: 9s, 2.6s; animation-direction: reverse, alternate; }
+.wave-front { fill: var(--color-rinse); animation-duration: 6s, 2s; }
 @keyframes wave-swell {
   from { scale: 1 0.75; }
   to { scale: 1 1.25; }
@@ -211,11 +225,12 @@ body {
   transform-origin: bottom;
   animation: wave-drift linear infinite, wave-swell ease-in-out infinite alternate;
 }
-.edge-wave-back { opacity: 0.45; animation-duration: 10s, 2.8s; animation-direction: reverse, alternate; }
+.edge-wave-back { opacity: 1; animation-duration: 10s, 2.8s; animation-direction: reverse, alternate; }
 .edge-wave-front { height: 78%; animation-duration: 7s, 2.2s; }
 .bubble-dark {
-  border-color: rgb(255 255 255 / 0.45);
-  background: radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.7) 0 12%, rgb(191 234 247 / 0.12) 14% 60%, transparent 100%);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-color: rgb(59 156 255 / 0.45);
+  background: radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.6) 0 12%, rgb(59 156 255 / 0.1) 14% 60%, transparent 100%);
   box-shadow: none;
 }
 @keyframes wave-drift {
@@ -284,24 +299,22 @@ body {
 /* ---- Shaded hero background ---------------------------------------- */
 /* Phones: text sits low, so the shade is heaviest at the bottom.
    Wider screens: text sits left, so the shade runs left to right. */
-/* A milky pastel veil: heaviest where the text sits, clear over the car. */
 .hero-shade {
-  background:
-    linear-gradient(0deg, rgb(247 245 251 / 0.97) 0%, rgb(247 245 251 / 0.9) 45%, rgb(230 222 251 / 0.55) 72%, rgb(250 220 234 / 0.35) 100%);
+  background: linear-gradient(0deg, rgb(14 14 14 / 0.98) 0%, rgb(14 14 14 / 0.85) 40%, rgb(14 14 14 / 0.45) 75%, rgb(14 14 14 / 0.55) 100%);
 }
 @media (min-width: 640px) {
   .hero-shade {
     background:
-      linear-gradient(90deg, rgb(247 245 251 / 0.97) 0%, rgb(247 245 251 / 0.88) 40%, rgb(230 222 251 / 0.45) 66%, rgb(205 238 238 / 0.12) 100%),
-      linear-gradient(0deg, rgb(247 245 251 / 0.7) 0%, transparent 30%);
+      linear-gradient(90deg, rgb(14 14 14 / 0.92) 0%, rgb(14 14 14 / 0.7) 42%, rgb(14 14 14 / 0.25) 75%, rgb(14 14 14 / 0.35) 100%),
+      linear-gradient(0deg, rgb(14 14 14 / 1) 0%, transparent 35%);
   }
 }
-.hero-backdrop-clear { background: none; animation: none; }
-/* Tints the photo itself in soap-film pastels (pink, lilac, aqua). */
+.hero-backdrop-clear { background: none; }
+/* Takes most of the colour out of the photo, so yellow is the only accent. */
 .hero-tint {
-  background: linear-gradient(120deg, #f6c9df 0%, #d9cdfa 45%, #bfe9e9 100%);
-  mix-blend-mode: color;
-  opacity: 0.75;
+  background: #141414;
+  mix-blend-mode: saturation;
+  opacity: 0.8;
 }
 
 /* Hero text: one orchestrated entrance on load. */
@@ -315,7 +328,6 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .rise { animation: none !important; }
-  .hero-backdrop { animation: none !important; }
 }
 
 /* ---- Pointer cursor on everything clickable (Tailwind 4 leaves buttons on the arrow). */
@@ -331,13 +343,15 @@ button:not(:disabled), [role="button"], summary, label[for], select, input[type=
 .icon-pop { transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 .card-lift { transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
 .photo-zoom { overflow: hidden; }
+.arrow-dot { transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 .photo-zoom img { transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 @media (hover: hover) and (pointer: fine) {
   .link-wash:hover { background-size: 100% 2px; }
   .hover-row:hover .icon-pop, .float-wa:hover .icon-pop { transform: scale(1.12) rotate(-4deg); }
-  .btn-wax:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(90 75 209 / 0.28); }
+  .btn-wax:hover { transform: translateY(-2px); background: #fff35a; box-shadow: 0 10px 26px rgb(247 233 43 / 0.3); }
   .btn-line:hover { transform: translateY(-2px); }
-  .card-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgb(35 31 64 / 0.14); border-color: color-mix(in srgb, var(--color-splash) 35%, transparent); }
+  .card-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgb(0 0 0 / 0.5); border-color: rgb(247 233 43 / 0.45); }
+  .card-lift:hover .arrow-dot { transform: rotate(-45deg); }
   .photo-zoom:hover img { transform: scale(1.06); }
 }
 
@@ -351,16 +365,73 @@ button:not(:disabled), [role="button"], summary, label[for], select, input[type=
   height: 30px;
   margin: -15px 0 0 -15px;
   border-radius: 999px;
-  border: 1.5px solid rgb(90 75 209 / 0.55);
-  background: radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.9) 0 12%, rgb(230 222 251 / 0.3) 14% 65%, rgb(90 75 209 / 0.08) 100%);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
+  border: 1.5px solid rgb(247 233 43 / 0.8);
+  background: radial-gradient(circle at 32% 30%, rgb(255 255 255 / 0.7) 0 10%, rgb(247 233 43 / 0.08) 14% 100%);
   pointer-events: none;
   opacity: 0;
   transition: opacity 200ms ease, width 220ms ease, height 220ms ease, margin 220ms ease, transform 90ms linear;
 }
 .cursor-bubble[data-on="1"] { opacity: 1; }
-.cursor-bubble[data-over="1"] { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: rgb(90 75 209 / 0.4); background: conic-gradient(from 0deg, rgb(250 220 234 / 0.45), rgb(205 238 238 / 0.45), rgb(230 222 251 / 0.45), rgb(250 220 234 / 0.45)); }
+.cursor-bubble[data-over="1"] { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: rgb(247 233 43 / 0.5); background: rgb(247 233 43 / 0.12); }
 .cursor-bubble[data-down="1"] { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .cursor-bubble { display: none; }
+}
+
+/* ---- Premium "Book on WhatsApp": a blue light runs round the edge, a blue
+   glint sweeps across, and a soft blue glow breathes around the button. ---- */
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@layer components {
+.btn-glow {
+  animation: glow-breathe 2.8s ease-in-out infinite;
+}
+/* The travelling edge light: a conic gradient masked to a 2px ring. */
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 2.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg 210deg,
+    rgb(59 156 255 / 0.9) 260deg,
+    #e6f3ff 300deg,
+    rgb(59 156 255 / 0.9) 330deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: glow-spin 3s linear infinite;
+}
+/* The glint: blue-white instead of the plain white one. */
+.btn-glow::after {
+  background: linear-gradient(105deg, transparent 36%, rgb(120 190 255 / 0.18) 44%, rgb(255 255 255 / 0.9) 50%, rgb(120 190 255 / 0.18) 56%, transparent 64%);
+  animation: btn-shimmer 3.4s ease-in-out 1s infinite;
+}
+}
+@keyframes glow-spin {
+  to { --glow-angle: 360deg; }
+}
+@keyframes glow-breathe {
+  0%, 100% { box-shadow: 0 6px 22px rgb(247 233 43 / 0.16), 0 0 0 0 rgb(59 156 255 / 0); }
+  50% { box-shadow: 0 6px 26px rgb(247 233 43 / 0.22), 0 0 26px 2px rgb(59 156 255 / 0.45); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-glow:hover { animation-play-state: paused; box-shadow: 0 10px 30px rgb(59 156 255 / 0.5); }
+  .btn-glow:hover::before { animation-duration: 1.4s; }
+}
+/* Calm version: a still blue ring, no movement. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-glow, .btn-glow::before, .btn-glow::after { animation: none !important; }
+  .btn-glow::before { background: rgb(59 156 255 / 0.7); }
+  .btn-glow::after { display: none; }
 }

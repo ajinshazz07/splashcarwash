@@ -7,13 +7,13 @@ import { Logo } from "./logo";
 
 export function Footer() {
   return (
-    <footer className="relative bg-ink text-white">
-      <WaveEdge className="text-ink" />
+    <footer className="relative bg-[#080808] text-white">
+      <WaveEdge className="text-[#080808]" />
       <SectionBubbles count={14} />
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1fr_0.8fr_1.35fr_1fr]">
         <div>
-          <Logo light />
-          <p className="mt-4 max-w-xs text-foam/90">{site.tagline} in {site.city}.</p>
+          <Logo />
+          <p className="mt-4 max-w-xs text-ink-soft">{site.tagline} in {site.city}.</p>
         </div>
         <div>
           <h2 className="heading text-lg">Pages</h2>
@@ -30,9 +30,9 @@ export function Footer() {
         <div>
           <h2 className="heading text-lg">Talk to us</h2>
           <ul className="mt-3 space-y-1 text-white/80">
-            <li><a href={telLink} className="hover-row flex items-center gap-3 py-1.5 hover:text-white"><BrandIcon name="phone" />{site.phone}</a></li>
-            <li><a href={waLink(bookMessage())} target="_blank" rel="noopener" className="hover-row flex items-center gap-3 py-1.5 hover:text-white"><BrandIcon name="whatsapp" />WhatsApp</a></li>
-            <li><a href={mailLink} className="hover-row flex items-center gap-3 py-1.5 hover:text-white"><BrandIcon name="gmail" /><span className="break-all">{site.email}</span></a></li>
+            <li><a href={telLink} className="hover-row flex min-h-11 items-center gap-3 py-2 hover:text-white"><BrandIcon name="phone" />{site.phone}</a></li>
+            <li><a href={waLink(bookMessage())} target="_blank" rel="noopener" className="hover-row flex min-h-11 items-center gap-3 py-2 hover:text-white"><BrandIcon name="whatsapp" />WhatsApp</a></li>
+            <li><a href={mailLink} className="hover-row flex min-h-11 items-center gap-3 py-2 hover:text-white"><BrandIcon name="gmail" /><span className="break-all">{site.email}</span></a></li>
             <li className="pt-1">{site.hours}</li>
           </ul>
         </div>

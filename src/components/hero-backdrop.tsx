@@ -14,7 +14,7 @@ export const BUBBLES = [
 export const WAVE = "M0 30 C 150 0 350 60 600 30 C 850 0 1050 60 1200 30 L1200 60 L0 60 Z";
 
 /** [edge] is the colour of the section below, so the water line flows into it. */
-export function HeroBackdrop({ edge = "#ffffff", bubbles = BUBBLES.length, clear = false }: { edge?: string; bubbles?: number; clear?: boolean }) {
+export function HeroBackdrop({ edge = "var(--color-rinse)", bubbles = BUBBLES.length, clear = false }: { edge?: string; bubbles?: number; clear?: boolean }) {
   return (
     <div aria-hidden="true" className={`hero-backdrop pointer-events-none absolute inset-0 overflow-hidden ${clear ? "hero-backdrop-clear" : ""}`}>
       {BUBBLES.slice(0, bubbles).map(([left, size, dur, delay], i) => (

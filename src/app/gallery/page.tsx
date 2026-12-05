@@ -47,7 +47,7 @@ export default function Gallery() {
               {items.map((p) => (
                 <li key={p.src} className="mb-4 break-inside-avoid">
                   <figure>
-                    <div className="wipe-in photo-zoom rounded-[1.5rem] bg-lilac">
+                    <div className="wipe-in photo-zoom rounded-[1.5rem] bg-panel">
                       <Image
                         src={p.src}
                         alt={p.caption}
@@ -67,7 +67,7 @@ export default function Gallery() {
       })}
 
       {customerCars.length > 0 && (
-        <section aria-labelledby="g-customers" className="border-t border-ink/10 bg-white">
+        <section aria-labelledby="g-customers" className="border-t border-white/10 bg-panel">
           <div className="mx-auto max-w-6xl px-5 py-14">
             <h2 id="g-customers" className="heading text-3xl">Happy customers</h2>
             <p className="mt-1 text-ink-soft">Cars we finished, back with their owners.</p>
@@ -75,7 +75,7 @@ export default function Gallery() {
               {customerCars.map((c) => (
                 <li key={c.src}>
                   <figure>
-                    <div className="photo-zoom relative aspect-[4/3] rounded-[1.5rem] bg-lilac">
+                    <div className="photo-zoom relative aspect-[4/3] rounded-[1.5rem] bg-panel">
                       <Image src={c.src} alt={c.caption} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
                     </div>
                     <figcaption className="mt-2 text-sm text-ink-soft">{c.caption}</figcaption>

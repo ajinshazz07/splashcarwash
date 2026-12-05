@@ -13,7 +13,7 @@ const required: Record<Field, string> = {
 };
 
 const input =
-  "mt-1 block w-full rounded-2xl border border-ink/15 bg-rinse/60 px-4 py-3 text-base outline-none transition focus:border-splash focus:bg-white focus:ring-4 focus:ring-lilac aria-[invalid=true]:border-red-600";
+  "mt-1 block w-full rounded-2xl border border-white/12 bg-panel-2 px-4 py-3 text-base text-white outline-none transition placeholder:text-white/35 focus:border-volt focus:ring-4 focus:ring-volt/20 aria-[invalid=true]:border-red-400 [color-scheme:dark]";
 
 export function BookingForm() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -50,13 +50,13 @@ export function BookingForm() {
 
   const err = (k: Field) =>
     errors[k] ? (
-      <p id={`${k}-error`} className="mt-1 text-sm font-semibold text-red-700">
+      <p id={`${k}-error`} className="mt-1 text-sm font-semibold text-red-400">
         {errors[k]}
       </p>
     ) : null;
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-[1.75rem] border border-white bg-white/85 p-6 shadow-[0_10px_30px_rgba(35,31,64,0.07)] sm:p-8">
+    <form onSubmit={submit} noValidate className="panel rounded-[1.75rem] p-6 sm:p-8">
       <h2 className="heading text-2xl">Booking enquiry</h2>
       <p className="mt-1 text-ink-soft">This opens WhatsApp with your details filled in. Send it and we&apos;ll confirm a time.</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">

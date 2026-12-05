@@ -142,12 +142,14 @@ export type Photo = { src: string; caption: string; kind: PhotoKind; width: numb
  */
 
 /** Hero photo on the home page. */
-export const heroImage: Photo = {
-  src: "/assets/images/herobg.jpeg",
-  caption: "Water splashing over a dark car",
+export const heroImage: Photo & { mobile: { src: string; width: number; height: number } } = {
+  src: "/assets/images/herobg.jpg",
+  caption: "Hand washing a soapy car headlight with a sponge",
   kind: "exterior",
-  width: 736,
-  height: 417,
+  width: 2400,
+  height: 1600,
+  // Portrait crop for phones: sharper there, and less than half the size.
+  mobile: { src: "/assets/images/herobg-mobile.jpg", width: 1080, height: 1800 },
 };
 
 /** Gallery photos, grouped on the page by kind. Caption = alt text. */

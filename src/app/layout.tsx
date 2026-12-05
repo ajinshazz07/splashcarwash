@@ -8,15 +8,17 @@ import { CursorBubble } from "@/components/cursor-bubble";
 import { about, site } from "@/content/site";
 import "./globals.css";
 
-// Archivo (SIL Open Font License, see src/fonts/OFL.txt), stored with the
-// site: variable weight 400-800 and width 100-125%, Latin characters and ₹.
-const archivo = localFont({
-  src: [
-    { path: "../fonts/Archivo-Variable.woff2", weight: "400 800", style: "normal" },
-  ],
-  variable: "--font-archivo",
+// Fonts stored with the site (SIL Open Font License, see src/fonts/licenses).
+// Bricolage Grotesque: headlines. Figtree: body text.
+const display = localFont({
+  src: [{ path: "../fonts/BricolageGrotesque-Variable.woff2", weight: "500 800", style: "normal" }],
+  variable: "--font-bricolage",
   display: "swap",
-  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
+});
+const body = localFont({
+  src: [{ path: "../fonts/Figtree-Variable.woff2", weight: "400 700", style: "normal" }],
+  variable: "--font-figtree",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#102431", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#f7f5fb", viewportFit: "cover" };
 
 const localBusiness = {
   "@context": "https://schema.org",
@@ -47,7 +49,7 @@ const localBusiness = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${archivo.variable} antialiased`}>
+    <html lang="en-IN" className={`${display.variable} ${body.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2">
           Skip to content

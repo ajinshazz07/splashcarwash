@@ -84,9 +84,9 @@ export function BookButtons({
 
 export function PackageCard({ p }: { p: Package }) {
   return (
-    <article className="card-lift flex flex-col overflow-hidden rounded-2xl border-2 border-ink/10 bg-white">
+    <article className="card-lift flex flex-col overflow-hidden rounded-[1.75rem] border border-white bg-white/80 shadow-[0_10px_30px_rgba(35,31,64,0.07)] backdrop-blur">
       {p.image && (
-        <div className="wipe-in photo-zoom relative aspect-[16/9] bg-ink/10">
+        <div className="wipe-in photo-zoom relative m-2 mb-0 aspect-[16/9] overflow-hidden rounded-[1.35rem] bg-lilac">
           <Image
             src={p.image}
             alt=""
@@ -101,13 +101,15 @@ export function PackageCard({ p }: { p: Package }) {
         <p className="mt-2 text-ink-soft">{p.summary}</p>
         <ul className="mt-5 space-y-2">
           {p.includes.map((i) => (
-            <li key={i} className="flex gap-2">
-              <Check className="mt-1 h-5 w-5 shrink-0 text-splash" />
+            <li key={i} className="flex gap-3">
+              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint">
+                <Check className="h-3.5 w-3.5 text-ink" />
+              </span>
               <span>{i}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-6">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-ink/5 pt-5 mt-6">
           <p
             className={`heading ${p.price == null ? "text-lg text-ink-soft" : "text-2xl"}`}
           >
@@ -130,15 +132,19 @@ export function PackageCard({ p }: { p: Package }) {
 
 export function CtaBand({ title, text }: { title: string; text: string }) {
   return (
-    <section className="relative bg-splash text-white">
-      <WaveEdge className="text-splash" />
+    <section className="relative bg-lilac">
+      <WaveEdge className="text-lilac" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="sheen absolute -right-24 -top-20 h-72 w-72 rounded-full opacity-70 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-aqua opacity-80 blur-3xl" />
+      </div>
       <SectionBubbles count={8} />
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-14 md:flex-row md:items-center md:justify-between">
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 md:flex-row md:items-center md:justify-between">
         <div className="max-w-xl">
           <h2 className="display text-3xl sm:text-4xl">{title}</h2>
-          <p className="mt-3 text-lg text-white/90">{text}</p>
+          <p className="mt-3 text-lg text-ink-soft">{text}</p>
         </div>
-        <BookButtons dark />
+        <BookButtons />
       </div>
     </section>
   );

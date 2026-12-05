@@ -47,7 +47,7 @@ export default function Gallery() {
               {items.map((p) => (
                 <li key={p.src} className="mb-4 break-inside-avoid">
                   <figure>
-                    <div className="wipe-in photo-zoom rounded-2xl bg-ink/10">
+                    <div className="wipe-in photo-zoom rounded-[1.5rem] bg-lilac">
                       <Image
                         src={p.src}
                         alt={p.caption}
@@ -75,7 +75,7 @@ export default function Gallery() {
               {customerCars.map((c) => (
                 <li key={c.src}>
                   <figure>
-                    <div className="photo-zoom relative aspect-[4/3] rounded-2xl bg-ink/10">
+                    <div className="photo-zoom relative aspect-[4/3] rounded-[1.5rem] bg-lilac">
                       <Image src={c.src} alt={c.caption} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
                     </div>
                     <figcaption className="mt-2 text-sm text-ink-soft">{c.caption}</figcaption>

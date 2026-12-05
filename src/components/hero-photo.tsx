@@ -17,6 +17,7 @@ export function HeroPhoto({ photo }: { photo: Photo }) {
         preload
         className="hero-photo-img object-cover object-[70%_50%]"
       />
+      <span className="hero-tint absolute inset-0" />
       <span className="hero-shade absolute inset-0" />
       <span className="hero-photo-blade" />
     </div>

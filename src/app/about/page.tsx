@@ -29,7 +29,7 @@ export default function About() {
         </h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           {about.doorstep.map((d) => (
-            <div key={d.title} className="border-t-4 border-splash pt-4">
+            <div key={d.title} className="card-lift rounded-[1.5rem] border border-white bg-white/75 p-6 shadow-[0_10px_30px_rgba(35,31,64,0.06)]">
               <h3 className="heading text-xl">{d.title}</h3>
               <p className="mt-2 text-ink-soft">{d.text}</p>
             </div>
@@ -39,7 +39,7 @@ export default function About() {
 
       <section
         aria-labelledby="kit"
-        className="border-y border-ink/10 bg-white"
+        className="bg-white"
       >
         <div className="mx-auto max-w-6xl px-5 py-14">
           <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
@@ -60,7 +60,7 @@ export default function About() {
                 ))}
               </dl>
             </div>
-            <div className="wipe-in relative aspect-[2/3] overflow-hidden rounded-2xl bg-ink/10">
+            <div className="wipe-in relative aspect-[2/3] overflow-hidden rounded-[1.75rem] bg-lilac">
               <Image
                 src="/assets/images/image3.jpeg"
                 alt="Shampoo, wash mitts, brushes and microfibre towels laid out by the car"
@@ -83,8 +83,9 @@ export default function About() {
           </h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {about.team.map((m) => (
-              <li key={m.name}>
-                <p className="heading text-lg">{m.name}</p>
+              <li key={m.name} className="sheen rounded-[1.5rem] p-6">
+                <span aria-hidden="true" className="display grid h-14 w-14 place-items-center rounded-full bg-white/80 text-2xl">{m.name.charAt(0)}</span>
+                <p className="heading mt-4 text-lg break-words">{m.name}</p>
                 <p className="text-ink-soft">{m.role}</p>
               </li>
             ))}

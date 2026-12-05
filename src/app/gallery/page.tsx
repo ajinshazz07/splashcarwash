@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { BeforeAfter } from "@/components/before-after";
 import { CtaBand, PageIntro } from "@/components/blocks";
 import { customerCars, gallery, photos, site, type PhotoKind } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Gallery",
+export const metadata: Metadata = pageMeta({
+  title: `Car Wash and Detailing Photos, ${site.city}`,
   description: `Photos of car exterior washes, interior cleaning and bike washes by ${site.name}, done at customers' homes and offices in ${site.city}.`,
-  alternates: { canonical: "/gallery/" },
-};
+  path: "/gallery/",
+});
 
 const groups: { kind: PhotoKind; title: string; text: string }[] = [
   { kind: "exterior", title: "Exterior", text: "Foam, rinse, wheels and glass." },
@@ -20,7 +21,7 @@ export default function Gallery() {
   const pairs = gallery.filter((g) => g.before && g.after);
   return (
     <>
-      <PageIntro title="Gallery">
+      <PageIntro title="Gallery" crumb={{ name: "Gallery", path: "/gallery/" }}>
         <p>Exterior washes, interior cleaning and bike care.</p>
       </PageIntro>
 

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CtaBand, PackageCard, PageIntro } from "@/components/blocks";
 import { addOns, packages, site } from "@/content/site";
 import { formatPrice } from "@/lib/links";
 
-export const metadata: Metadata = {
-  title: "Services and prices",
+export const metadata: Metadata = pageMeta({
+  title: `Car Wash Packages and Prices in ${site.city}`,
   description: `Doorstep car wash packages in ${site.city}: exterior wash, interior cleaning, full wash and deep detailing. Prices and what's included.`,
-  alternates: { canonical: "/services/" },
-};
+  path: "/services/",
+});
 
 export default function Services() {
   return (
     <>
-      <PageIntro title="Services and prices">
+      <PageIntro title="Services and prices" crumb={{ name: "Services", path: "/services/" }}>
         <p>Every package is done at your home or office. Pick one and book it on WhatsApp; we confirm the slot.</p>
       </PageIntro>
       <section aria-label="Packages" className="mx-auto max-w-6xl px-5 pb-14">

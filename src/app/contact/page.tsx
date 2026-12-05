@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageIntro } from "@/components/blocks";
 import { BookingForm } from "@/components/booking-form";
 import { BrandIcon, type BrandIconName } from "@/components/brand-icon";
@@ -6,16 +7,16 @@ import { MapEmbed } from "@/components/map-embed";
 import { site } from "@/content/site";
 import { bookMessage, mailLink, telLink, waLink } from "@/lib/links";
 
-export const metadata: Metadata = {
-  title: "Contact and booking",
+export const metadata: Metadata = pageMeta({
+  title: `Book a Doorstep Car Wash in ${site.city}`,
   description: `Book a mobile car wash in ${site.city}. Call, WhatsApp or send a booking enquiry to ${site.name}. Areas we cover and how to reach us.`,
-  alternates: { canonical: "/contact/" },
-};
+  path: "/contact/",
+});
 
 export default function Contact() {
   return (
     <>
-      <PageIntro title="Book a wash">
+      <PageIntro title="Book a wash" crumb={{ name: "Contact and booking", path: "/contact/" }}>
         <p>Fill in the form, or reach us directly. We reply on WhatsApp during working hours.</p>
       </PageIntro>
       <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 lg:grid-cols-[1.4fr_1fr]">

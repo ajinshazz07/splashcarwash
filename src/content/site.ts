@@ -17,6 +17,12 @@ export const site = {
   // TODO: the areas Splash covers.
   serviceAreas: ["Area one", "Area two", "Area three", "Area four", "Area five"],
   hours: "Every day, 8 am to 7 pm", // TODO: confirm
+  // Same hours for Google (24-hour clock). TODO: keep in step with `hours`.
+  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "08:00", closes: "19:00" },
+  // Google sees "Calicut" as Kozhikode; both names help people find the site.
+  region: { locality: "Kozhikode", altName: "Calicut", state: "Kerala", country: "IN" },
+  // TODO: paste the code from Google Search Console (HTML tag method), e.g. "AbC123...".
+  googleSiteVerification: "",
   // TODO: Google Maps search text for the map on the Contact page.
   mapQuery: "Kozhikode, Kerala",
   // TODO: Splash's Google Maps listing link once the Business Profile exists.

@@ -5,7 +5,8 @@ import { Footer } from "@/components/footer";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { MobileBookBar } from "@/components/mobile-book-bar";
 import { CursorBubble } from "@/components/cursor-bubble";
-import { about, site } from "@/content/site";
+import { site } from "@/content/site";
+import { businessJsonLd, jsonLd } from "@/lib/seo";
 import "./globals.css";
 
 // Fonts stored with the site (SIL Open Font License, see src/fonts/licenses).
@@ -24,28 +25,18 @@ const body = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Mobile car wash at your doorstep in ${site.city}`,
-    template: `%s | ${site.name}`,
+    default: `Mobile Car Wash at Your Doorstep in ${site.city} | ${site.shortName}`,
+    template: `%s | ${site.shortName}`,
   },
   description: `Mobile car wash and detailing at your home or office in ${site.city}. Exterior wash, interior cleaning and deep detailing. Book on WhatsApp in a minute.`,
-  keywords: ["mobile car wash near me", "car wash at home", "doorstep car wash", "car detailing", `car wash ${site.city}`],
-  openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
+  applicationName: site.name,
+  openGraph: { type: "website", siteName: site.name, locale: "en_IN", url: "/" },
   alternates: { canonical: "/" },
+  formatDetection: { telephone: false },
+  ...(site.googleSiteVerification ? { verification: { google: site.googleSiteVerification } } : {}),
 };
 
 export const viewport: Viewport = { themeColor: "#0e0e0e", viewportFit: "cover" };
-
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "AutoWash",
-  name: site.name,
-  url: site.url,
-  telephone: site.phone,
-  email: site.email,
-  areaServed: site.serviceAreas.map((a) => ({ "@type": "Place", name: `${a}, ${site.city}` })),
-  sameAs: site.social.map((s) => s.href),
-  founder: about.team.filter((m) => m.role.startsWith("Founder")).map((m) => ({ "@type": "Person", name: m.name })),
-};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -62,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppFloat />
         <MobileBookBar />
         <CursorBubble />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(businessJsonLd())} />
       </body>
     </html>
   );

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroBackdrop } from "@/components/hero-backdrop";
@@ -6,6 +7,12 @@ import { BookButtons, CtaBand, PackageCard } from "@/components/blocks";
 import { about, heroImage, packages, reviews, site, steps } from "@/content/site";
 import { bookMessage, waLink } from "@/lib/links";
 import { WhatsApp } from "@/components/icons";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta({
+  description: `Mobile car wash and detailing at your home or office in ${site.city}. Exterior wash, interior cleaning and deep detailing. Book on WhatsApp in a minute.`,
+  path: "/",
+});
 
 const rise = (i: number) => ({ "--i": i }) as React.CSSProperties;
 

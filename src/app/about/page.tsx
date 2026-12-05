@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { CtaBand, PageIntro } from "@/components/blocks";
 import { about, site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "About us",
+export const metadata: Metadata = pageMeta({
+  title: `About Our Doorstep Car Wash in ${site.city}`,
   description: `The story behind ${site.name}: a doorstep car wash and detailing team in ${site.city}, the products we use and how we work.`,
-  alternates: { canonical: "/about/" },
-};
+  path: "/about/",
+});
 
 export default function About() {
   return (
     <>
-      <PageIntro title="The car wash that comes to you">
+      <PageIntro title="The car wash that comes to you" crumb={{ name: "About", path: "/about/" }}>
         {about.story.map((p) => (
           <p key={p} className="mt-4 first:mt-0">
             {p}

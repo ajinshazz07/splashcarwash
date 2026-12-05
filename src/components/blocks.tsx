@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { breadcrumbJsonLd, jsonLd } from "@/lib/seo";
 import type { Package } from "@/content/site";
 import { bookMessage, formatPrice, telLink, waLink } from "@/lib/links";
 import { BUBBLES, HeroBackdrop, WAVE } from "./hero-backdrop";
@@ -35,16 +37,33 @@ export function SectionBubbles({ count = 12 }: { count?: number }) {
 
 export function PageIntro({
   title,
+  crumb,
   children,
 }: {
   title: string;
+  /** This page in the Home › Page trail (shown, and told to Google). */
+  crumb?: { name: string; path: string };
   children?: React.ReactNode;
 }) {
   return (
     <section className="relative isolate mb-10 overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(55%_80%_at_85%_0%,rgb(59_156_255/0.18),transparent_70%),radial-gradient(40%_60%_at_10%_100%,rgb(247_233_43/0.06),transparent_70%)]" />
       <HeroBackdrop clear edge="var(--color-rinse)" bubbles={6} />
-      <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-14 sm:pt-20">
+      <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-10 sm:pt-16">
+        {crumb && (
+          <>
+            <nav aria-label="Breadcrumb" className="mb-5 text-sm">
+              <ol className="flex flex-wrap items-center gap-2 text-ink-soft">
+                <li>
+                  <Link href="/" className="link-wash inline-block py-2 hover:text-white">Home</Link>
+                </li>
+                <li aria-hidden="true" className="text-wave">/</li>
+                <li aria-current="page" className="text-white">{crumb.name}</li>
+              </ol>
+            </nav>
+            <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbJsonLd(crumb.name, crumb.path))} />
+          </>
+        )}
         <h1 className="display max-w-3xl text-4xl text-white sm:text-6xl">{title}</h1>
         {children && (
           <div className="mt-5 max-w-2xl text-lg text-ink-soft">{children}</div>

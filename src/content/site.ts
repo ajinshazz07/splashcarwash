@@ -9,8 +9,9 @@ export const site = {
   // TODO: the live domain once bought (used for SEO, sitemap and links).
   url: "https://www.splashcardetailing.in",
   // TODO: real numbers. Digits only for WhatsApp, with country code.
-  phone: "+91 63613 86120",
-  whatsapp: "916361386120",
+  // TODO: demo numbers. Replace with Splash's real numbers before launch.
+  phone: "+91 90000 00000",
+  whatsapp: "919000000000",
   email: "hello@splashcardetailing.in", // TODO
   city: "Calicut",
   // TODO: the areas Splash covers.

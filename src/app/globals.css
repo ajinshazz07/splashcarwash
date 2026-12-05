@@ -206,8 +206,8 @@ body {
   100% { left: 100%; opacity: 0; }
 }
 @keyframes photo-drift {
-  from { transform: scale(1.02) translate(0, 0); }
-  to { transform: scale(1.12) translate(-2%, -1.5%); }
+  from { transform: scale(1.01) translate(0, 0); }
+  to { transform: scale(1.05) translate(-1%, -0.8%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-photo, .hero-photo-img, .hero-photo-blade { animation: none !important; }

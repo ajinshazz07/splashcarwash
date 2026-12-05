@@ -21,7 +21,8 @@ html {
   html {
     scroll-behavior: auto;
   }
-  *,
+  /* The water (bubbles and waves) keeps a calm version below. */
+  *:not(.bubble, .wave, .edge-wave),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
@@ -169,9 +170,12 @@ body {
 @keyframes wave-drift {
   to { transform: translateX(-50%); }
 }
+/* Reduce motion (also switched on by many phones' power-saving modes):
+   keep the water, but calm: slow drift, no swell, half the bubbles. */
 @media (prefers-reduced-motion: reduce) {
-  .bubble, .wave, .edge-wave { animation: none !important; }
-  .bubble { display: none; }
+  .wave, .edge-wave { animation: wave-drift 40s linear infinite !important; }
+  .bubble { animation-duration: 18s !important; }
+  .bubble:nth-child(even) { display: none; }
 }
 
 /* Hero photo: one squeegee wipe reveals it, then a slow drift. */
